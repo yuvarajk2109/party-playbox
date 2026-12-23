@@ -25,7 +25,7 @@
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--page); color: var(--muted); font: 16px/22px system-ui, -apple-system, Roboto, sans-serif; }
-main { max-width: 960px; margin: 0 auto; padding: 28px 20px 48px; }
+main { position: relative; max-width: 960px; margin: 0 auto; padding: 28px 20px 48px; }
 h1, h2, h3, .pill, .card-name { font-family: Fredoka, system-ui, sans-serif; }
 h1 { color: var(--ink); font-weight: 600; font-size: 28px; line-height: 36px; text-align: center; margin: 0 56px 28px; }
 h2 { color: var(--ink); font-weight: 600; font-size: 22px; line-height: 28px; margin: 32px 0 6px; }
@@ -49,8 +49,9 @@ li + li { margin-top: 8px; }
   display: grid; place-items: center; background: var(--raised); color: var(--ink); transition: transform 160ms cubic-bezier(.2, 1.4, .4, 1); }
 .circle:active { transform: scale(.9); background: var(--press); }
 .circle svg { width: 24px; height: 24px; }
+.circle.home { right: auto; left: 20px; }
 a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-.legal { position: relative; max-width: 680px; }
+.legal { max-width: 680px; }
 
 /* Home */
 .hero { display: flex; flex-direction: column; align-items: center; gap: 24px; margin: 8px 0 12px; }
@@ -76,7 +77,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; mar
 </style>
 </head>
 <body>
-<main class="legal"><a class="circle" href="./" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></a><h1>Privacy Policy</h1>
+<main class="legal"><a class="circle home" href="/" aria-label="Home, all apps"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></a><a class="circle" href="./" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></a><h1>Privacy Policy</h1>
 <h2>The Short Version</h2>
 <p>Party Playbox has no accounts, no ads, no analytics and no tracking. What you type and choose stays on your phone. I only ever get what you choose to send me, like a feedback email.</p>
 <h2>Who I Am</h2>
