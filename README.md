@@ -2,9 +2,9 @@
 
 The website for **Party Playbox**, a box of party games to play on one phone with friends, on Android: its games, and its Privacy Policy and Terms and Conditions.
 
-- Home: https://yuvarajk2109.github.io/party-playbox-legal/
-- Privacy Policy: https://yuvarajk2109.github.io/party-playbox-legal/privacy.html
-- Terms and Conditions: https://yuvarajk2109.github.io/party-playbox-legal/terms.html
+- Home: https://yuvarajk2109.github.io/party-playbox/
+- Privacy Policy: https://yuvarajk2109.github.io/party-playbox/privacy.html
+- Terms and Conditions: https://yuvarajk2109.github.io/party-playbox/terms.html
 
 The policy and terms are the same words the app shows under Settings, About. In short, Party Playbox has no accounts, ads, analytics or tracking: what you type and choose stays on your phone, and payments go through Google Play.
 
