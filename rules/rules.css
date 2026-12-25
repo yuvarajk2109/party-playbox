@@ -1,0 +1,15 @@
+/* Only what the rule pictures need to come out right. How the dialog and its words look is the site's. */
+.rule-picture { --page: #FFFFFF; --card: #EBEBEB; --ink: #111111; position: relative; width: 100%; max-width: 440px; margin: 16px auto 0; }
+.rule-picture + .rule-picture { margin-top: 30px; }
+@media (prefers-color-scheme: dark) { .rule-picture { --page: #111111; --card: #222222; --ink: #FFFFFF; } }
+.rule-picture > * { position: absolute; }
+.rule-panel, .rule-card, .rule-picture img.rounded { border-radius: 14px; }
+.rule-panel { background: var(--page); }
+.rule-card { background: var(--card); }
+.rule-panel.night { background: #111111; }
+.rule-card.night { background: #222222; }
+.rule-picture img { display: block; width: 100%; height: 100%; }
+.rule-picture svg { inset: 0; width: 100%; height: 100%; overflow: visible; }
+.rule-arrow { fill: none; stroke: var(--ink); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.rule-arrow.night { stroke: #FFFFFF; }
+.rule-note { fill: var(--ink); font: 500 16px Fredoka, system-ui, sans-serif; text-anchor: middle; }
