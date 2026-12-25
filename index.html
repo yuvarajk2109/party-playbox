@@ -87,20 +87,20 @@ button.card:active { transform: scale(.96); }
 button:focus-visible, summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .card-name { display: block; width: 100%; }
 
-.sheet { --accent: var(--accent-light); width: min(1080px, 100% - 40px); max-width: none; height: fit-content; max-height: min(860px, 100dvh - 40px);
+.sheet { --accent: var(--accent-light); width: min(960px, 100% - 40px); max-width: none; height: fit-content; max-height: min(860px, 100dvh - 40px);
   padding: 0; border: 0; border-radius: 28px; background: var(--sheet); color: var(--muted); overflow: hidden; }
 .sheet[open] { display: flex; flex-direction: column; animation: sheet-in 260ms cubic-bezier(.2, 1.2, .4, 1); }
 .sheet::backdrop { background: rgb(0 0 0 / .6); animation: fade-in 200ms; }
 @keyframes sheet-in { from { opacity: 0; transform: translateY(24px) scale(.97); } }
 @keyframes fade-in { from { opacity: 0; } }
 .sheet-top { flex: none; display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; gap: 8px; padding: 16px; }
-.sheet-top h2 { grid-column: 2; margin: 0; font-size: 28px; line-height: 34px; text-align: center; text-wrap: balance; }
+.sheet-name { grid-column: 2; display: flex; align-items: center; justify-content: center; gap: 14px; min-width: 0; }
+.sheet-name h2 { margin: 0; font-size: 28px; line-height: 34px; text-wrap: balance; }
+.sheet-icon { flex: none; width: 64px; height: 64px; padding: 9px; border-radius: 50%; background: var(--light); color: var(--light-ink); }
+.sheet-icon svg { display: block; width: 100%; height: 100%; }
 .sheet-top .circle { position: static; padding: 0; }
 .sheet-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line) transparent; padding: 8px 32px 32px; }
 .sheet-scroll:focus-visible { outline: none; }
-.sheet-body { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 36px; align-items: start; }
-.sheet-art { position: sticky; top: 0; border-radius: 18px; padding: 28px; background: var(--light); color: var(--light-ink); }
-.sheet-art svg { display: block; width: 100%; height: 260px; }
 .sheet p { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
 .sheet .game > h2 { display: none; }
 .game-description { color: var(--ink); font-size: 18px; line-height: 26px; }
@@ -125,15 +125,14 @@ button:focus-visible, summary:focus-visible { outline: 3px solid var(--ink); out
 .photo-credits li { text-align: left; }
 .photo-credits a { color: var(--ink); }
 .sheet-message { padding: 8px 0; }
-@media (prefers-color-scheme: dark) { .sheet { --accent: var(--accent-dark); } .sheet-art { background: var(--dark); color: var(--dark-ink); } }
+@media (prefers-color-scheme: dark) { .sheet { --accent: var(--accent-dark); } .sheet-icon { background: var(--dark); color: var(--dark-ink); } }
 @media (max-width: 759px) {
   .sheet { width: calc(100% - 20px); max-height: calc(100dvh - 20px); border-radius: 24px; }
   .sheet-top { padding: 12px; }
-  .sheet-top h2 { font-size: 24px; line-height: 30px; }
+  .sheet-name { gap: 10px; }
+  .sheet-name h2 { font-size: 22px; line-height: 27px; }
+  .sheet-icon { width: 52px; height: 52px; padding: 7px; }
   .sheet-scroll { padding: 4px 18px 24px; }
-  .sheet-body { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-  .sheet-art { position: static; padding: 16px; }
-  .sheet-art svg { height: 140px; }
 }
 @media (prefers-reduced-motion: reduce) {
   button.card, .sheet summary::after { transition: none; }
@@ -184,16 +183,15 @@ button:focus-visible, summary:focus-visible { outline: 3px solid var(--ink); out
 <p class="small">Made by Yuvaraj K in India</p></main>
 
 <dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
-<div class="sheet-top"><h2 id="sheet-title"></h2><button type="button" class="circle" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div>
-<div class="sheet-scroll" tabindex="-1" autofocus><div class="sheet-body"><div class="sheet-art"></div><div class="sheet-content"></div></div></div>
+<div class="sheet-top"><div class="sheet-name"><span class="sheet-icon"></span><h2 id="sheet-title"></h2></div><button type="button" class="circle" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div>
+<div class="sheet-scroll" tabindex="-1" autofocus></div>
 </dialog>
 <script>
 (function () {
   var sheet = document.getElementById('sheet');
   var title = document.getElementById('sheet-title');
   var scroller = sheet.querySelector('.sheet-scroll');
-  var art = sheet.querySelector('.sheet-art');
-  var content = sheet.querySelector('.sheet-content');
+  var icon = sheet.querySelector('.sheet-icon');
   var loading = null, shown = null, pressedOutside = false;
 
   function loadGames() {
@@ -211,7 +209,7 @@ button:focus-visible, summary:focus-visible { outline: 3px solid var(--ink); out
     var line = document.createElement('p');
     line.className = 'sheet-message';
     line.textContent = text;
-    content.replaceChildren(line);
+    scroller.replaceChildren(line);
   }
 
   function open(card) {
@@ -219,7 +217,7 @@ button:focus-visible, summary:focus-visible { outline: 3px solid var(--ink); out
     shown = game;
     title.textContent = card.querySelector('.card-name').textContent;
     sheet.style.cssText = card.style.cssText;
-    art.replaceChildren(card.querySelector('svg').cloneNode(true));
+    icon.replaceChildren(card.querySelector('svg').cloneNode(true));
     message('Loading…');
     // Locking the page takes its scrollbar away; keep its room so nothing shifts
     document.documentElement.style.setProperty('--scrollbar', innerWidth - document.documentElement.clientWidth + 'px');
@@ -227,7 +225,7 @@ button:focus-visible, summary:focus-visible { outline: 3px solid var(--ink); out
     scroller.scrollTop = 0;
     loadGames().then(function (page) {
       if (shown !== game) return;
-      content.replaceChildren(document.importNode(page.querySelector('[data-game="' + game + '"]'), true));
+      scroller.replaceChildren(document.importNode(page.querySelector('[data-game="' + game + '"]'), true));
     }).catch(function () {
       if (shown === game) message("This couldn't be loaded. Check your connection, then close this and try again.");
     });
@@ -244,13 +242,13 @@ button:focus-visible, summary:focus-visible { outline: 3px solid var(--ink); out
   });
 
   // As in the app, a tapped rule's heading stays put if its rule fits, and otherwise rises just enough
-  content.addEventListener('click', function (event) {
+  scroller.addEventListener('click', function (event) {
     var summary = event.target.closest('summary');
     if (!summary) return;
     var details = summary.parentElement, before = summary.getBoundingClientRect().top;
     requestAnimationFrame(function () {
       if (details.open && details.name === undefined) {
-        content.querySelectorAll('.rule[open]').forEach(function (rule) { if (rule !== details) rule.open = false; });
+        scroller.querySelectorAll('.rule[open]').forEach(function (rule) { if (rule !== details) rule.open = false; });
       }
       scroller.scrollTop += summary.getBoundingClientRect().top - before;
       if (!details.open) return;
