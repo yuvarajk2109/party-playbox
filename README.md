@@ -14,7 +14,7 @@ The pages are generated from the app itself (its words, game drawings and colour
 
 ## Contact
 
-Questions about privacy, payments or these terms: angelstellar73@gmail.com
+Questions about privacy, payments or these terms: applications.yuvarajk@gmail.com
 
 ## Licences
 
